@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATANA — Barbershop Astana</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080808;
+    --panel: #111;
+    --white: #f5f5f5;
+    --gray: #999;
+    --red: #df2929;
+    --line: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    border-bottom: 1px solid var(--line);
+    background: rgba(8,8,8,.97);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-btn {
+    border: 1px solid transparent;
+    color: #aaa;
+    background: transparent;
+    padding: 14px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: .25s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    color: white;
+    border-bottom: 2px solid var(--red);
+    background: #191111;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: white;
+    padding: 9px 14px;
+    font-size: 22px;
+}
+
+.page {
+    display: none;
+    min-height: calc(100vh - 78px);
+    animation: appear .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    width: min(1150px, 88%);
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(40px, 6vw, 68px);
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.section-space {
+    padding: 75px 0;
+}
+
+.red {
+    color: var(--red);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 25px;
+    background: var(--red);
+    color: white;
+    border: 1px solid var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .25s;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: transparent;
+    color: var(--red);
+}
+
+.btn-outline {
+    background: transparent;
+    border-color: #555;
+}
+
+.btn-outline:hover {
+    background: var(--red);
+    color: white;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+
+#home {
+    min-height: calc(100vh - 78px);
+}
+
+.hero {
+    min-height: calc(100vh - 78px);
+    height: calc(100svh - 78px);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.72), rgba(0,0,0,.35)),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=85')
+        center/cover no-repeat;
+}
+
+.hero::before {
+    content: "刀";
+    position: absolute;
+    z-index: -1;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,.055);
+    font-family: serif;
+    font-size: clamp(200px, 32vw, 440px);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 35px 0;
+}
+
+.hero-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(90px, 16vw, 190px);
+    font-weight: 700;
+    letter-spacing: 8px;
+    line-height: .85;
+    margin-bottom: 24px;
+}
+
+.hero-brand span {
+    color: var(--red);
+}
+
+.hero-slogan {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(22px, 3.3vw, 42px);
+    letter-spacing: 3px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-slogan span {
+    color: var(--red);
+}
+
+.hero-content > p {
+    color: #bbb;
+    max-width: 460px;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin-top: 45px;
+}
+
+.hero-stat strong {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+}
+
+.hero-stat span {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* КАРТОЧКИ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+
+.card-number {
+    color: var(--red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--gray);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* ЦЕНЫ */
+
+.price-list {
+    border-top: 1px solid var(--line);
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 23px 10px;
+    border-bottom: 1px solid var(--line);
+    transition: .2s;
+}
+
+.price-item:hover {
+    background: #111;
+    padding-left: 20px;
+}
+
+.price-item h3 {
+    font-size: 16px;
+}
+
+.price-item p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.price-value {
+    color: var(--red);
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    white-space: nowrap;
+}
+
+.price-note {
+    color: var(--gray);
+    font-size: 12px;
+    margin-top: 22px;
+    line-height: 1.7;
+}
+
+/* МАСТЕРА */
+
+.master-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: .25s;
+}
+
+.master-card:hover {
+    border-color: var(--red);
+    transform: translateY(-4px);
+}
+
+.master-symbol {
+    font-family: serif;
+    color: var(--red);
+    font-size: 42px;
+}
+
+.master-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    text-transform: uppercase;
+}
+
+.master-card p {
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+/* ОТЗЫВЫ */
+
+.review-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 28px;
+    transition: .25s;
+}
+
+.review-card:hover {
+    border-color: var(--red);
+}
+
+.review-stars {
+    color: var(--red);
+    letter-spacing: 4px;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.review-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.review-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.review-source {
+    color: #777;
+    font-size: 10px;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* ЗАПИСЬ */
+
+.booking-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.booking-form {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 15px;
+    background: #090909;
+    border: 1px solid #333;
+    color: white;
+    outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--red);
+}
+
+.field select option {
+    background: #111;
+}
+
+.booking-form .btn {
+    width: 100%;
+}
+
+.success {
+    display: none;
+    color: #8bd49b;
+    margin-top: 18px;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+/* КОНТАКТЫ */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-item {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 30px;
+}
+
+.contact-item span {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.contact-item h3 {
+    font-size: 21px;
+    margin: 13px 0;
+}
+
+.contact-item p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+.contact-item a {
+    color: white;
+    text-decoration: none;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 6%;
+    color: #777;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+footer strong {
+    color: white;
+    letter-spacing: 3px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media(max-width: 1050px) {
+    header {
+        padding: 0 3%;
+    }
+
+    .nav-btn {
+        padding: 12px 7px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width: 760px) {
+    header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #0b0b0b;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 5%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .nav-btn {
+        text-align: left;
+        padding: 16px 12px;
+        font-size: 13px;
+    }
+
+    .page {
+        min-height: calc(100vh - 70px);
+    }
+
+    #home {
+        min-height: calc(100vh - 70px);
+    }
+
+    .hero {
+        height: calc(100svh - 70px);
+        min-height: 620px;
+        background-position: 58% center;
+    }
+
+    .hero-brand {
+        font-size: clamp(75px, 19vw, 125px);
+        letter-spacing: 4px;
+    }
+
+    .hero-slogan {
+        font-size: 24px;
+    }
+
+    .hero-bottom {
+        gap: 22px;
+        margin-top: 35px;
+    }
+
+    .cards,
+    .booking-box,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-space {
+        padding: 55px 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .price-item {
+        align-items: flex-start;
+    }
+
+    .price-value {
+        font-size: 18px;
+    }
+
+    .booking-form {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KATANA<span>.</span></div>
+
+    <nav id="navigation">
+        <button class="nav-btn active" data-page="home">Главная</button>
+        <button class="nav-btn" data-page="services">Услуги</button>
+        <button class="nav-btn" data-page="prices">Цены</button>
+        <button class="nav-btn" data-page="masters">Мастера</button>
+        <button class="nav-btn" data-page="reviews">Отзывы</button>
+        <button class="nav-btn" data-page="booking">Запись</button>
+        <button class="nav-btn" data-page="contacts">Контакты</button>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+</header>
+
+<!-- ГЛАВНАЯ -->
+<main class="page active" id="home">
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="eyebrow">Barbershop · Astana</div>
+
+            <div class="hero-brand">KATANA<span>.</span></div>
+
+            <h1 class="hero-slogan">
+                YOUR STYLE.<br>
+                <span>YOUR RULES.</span>
+            </h1>
+
+            <p>
+                Пространство мужского стиля.
+                Точная работа, внимание к деталям
+                и индивидуальный подход.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="btn" data-go="booking">Записаться</button>
+                <button class="btn btn-outline" data-go="services">Наши услуги</button>
+            </div>
+
+            <div class="hero-bottom">
+                <div class="hero-stat">
+                    <strong>11:00–21:00</strong>
+                    <span>Каждый день</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>ASTANA</strong>
+                    <span>Улы Дала, 35</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>KATANA</strong>
+                    <span>Barbershop</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- УСЛУГИ -->
+<main class="page" id="services">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">What we do</div>
+            <h2 class="section-title">НАШИ <span class="red">УСЛУГИ</span></h2>
+            <p class="section-description">
+                Уход и стиль для тех, кто ценит аккуратную работу и результат.
+            </p>
+
+            <div class="cards">
+                <div class="card">
+                    <div class="card-number">01</div>
+                    <h3>Мужская стрижка</h3>
+                    <p>Классические и современные формы, работа ножницами и машинкой.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">02</div>
+                    <h3>Стрижка бороды</h3>
+                    <p>Коррекция формы и аккуратное оформление бороды и усов.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">03</div>
+                    <h3>Детская стрижка</h3>
+                    <p>Аккуратная стрижка для юных гостей барбершопа.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">04</div>
+                    <h3>Удлинённая стрижка</h3>
+                    <p>Работа с длиной и формой волос с учётом пожеланий клиента.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">05</div>
+                    <h3>Отец и сын</h3>
+                    <p>Совместная услуга для папы и сына.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">06</div>
+                    <h3>Уход за лицом</h3>
+                    <p>Дополнительные процедуры ухода за лицом.</p>
+                </div>
+            </div>
+
+            <div style="margin-top:35px">
+                <button class="btn" data-go="booking">Выбрать услугу</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ЦЕНЫ -->
+<main class="page" id="prices">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">Price list</div>
+            <h2 class="section-title">НАШИ <span class="red">ЦЕНЫ</span></h2>
+            <p class="section-description">
+                Стоимость зависит от услуги и категории мастера.
+                Уточняйте итоговую цену перед записью.
+            </p>
+
+            <div class="price-list">
+                <div class="price-item">
+                    <div><h3>Взрослая стрижка</h3><p>Стоимость зависит от мастера</p></div>
+                    <div class="price-value">от 4 500 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Студенческая стрижка</h3><p>Уточняйте условия</p></div>
+                    <div class="price-value">от 4 000 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Удлинённая стрижка</h3><p>Стоимость зависит от мастера</p></div>
+                    <div class="price-value">от 6 000 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Окантовка</h3><p>Отдельная услуга</p></div>
+                    <div class="price-value">от 3 000 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Стрижка с бородой</h3><p>Комплексная услуга</p></div>
+                    <div class="price-value">от 6 500 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Детская стрижка</h3><p>Стоимость зависит от мастера</p></div>
+                    <div class="price-value">от 3 500 ₸</div>
+                </div>
+
+                <div class="price-item">
+                    <div><h3>Комплекс «Отец и сын»</h3><p>Уточняйте стоимость</p></div>
+                    <div class="price-value">от 7 500 ₸</div>
+                </div>
+            </div>
+
+            <p class="price-note">
+                Это ориентировочные цены из ранее найденных открытых прайс-листов,
+                а не подтверждённый актуальный прайс заведения.
+                Перед публикацией коммерческого сайта их нужно сверить с барбершопом.
+            </p>
+
+            <div style="margin-top:30px">
+                <button class="btn" data-go="booking">Записаться</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- МАСТЕРА -->
+<main class="page" id="masters">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">Our team</div>
+            <h2 class="section-title">НАШИ <span class="red">МАСТЕРА</span></h2>
+
+            <p class="section-description">
+                В отзывах о Katana упоминаются следующие барберы.
+                Актуальный состав команды и расписание уточняйте при записи.
+            </p>
+
+            <div class="cards">
+                <div class="master-card">
+                    <div class="master-symbol">刀</div>
+                    <div>
+                        <h3>Бек</h3>
+                        <p>Имя барбера встречается в отзывах гостей.</p>
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-symbol">刀</div>
+                    <div>
+                        <h3>Ернар</h3>
+                        <p>Имя барбера встречается в отзывах гостей.</p>
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-symbol">刀</div>
+                    <div>
+                        <h3>Арсен</h3>
+                        <p>Имя барбера встречается в отзывах гостей.</p>
+                    </div>
+                </div>
+
+                <div class="master-card">
+                    <div class="master-symbol">刀</div>
+                    <div>
+                        <h3>Ильяс</h3>
+                        <p>Имя барбера встречается в отзывах гостей.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top:30px">
+                <a class="btn" href="tel:+77715791829">Позвонить в KATANA</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ОТЗЫВЫ -->
+<main class="page" id="reviews">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">Guest feedback</div>
+            <h2 class="section-title">ОТЗЫВЫ <span class="red">КЛИЕНТОВ</span></h2>
+
+            <p class="section-description">
+                Что гости чаще всего отмечают в открытых отзывах о барбершопе.
+                Это краткое изложение впечатлений, а не дословные цитаты.
+            </p>
+
+            <div class="cards">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h3>Аккуратная работа</h3>
+                    <p>
+                        Гости отмечают чистые переходы, аккуратный результат
+                        и внимание мастеров к пожеланиям клиента.
+                    </p>
+                    <div class="review-source">ТЕМЫ ОТЗЫВОВ · 2ГИС И ОТКРЫТЫЕ ИСТОЧНИКИ</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h3>Атмосфера</h3>
+                    <p>
+                        В положительных отзывах упоминают чистоту,
+                        спокойную обстановку и приятное обслуживание.
+                    </p>
+                    <div class="review-source">ТЕМЫ ОТЗЫВОВ · 2ГИС И ОТКРЫТЫЕ ИСТОЧНИКИ</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h3>Детские стрижки</h3>
+                    <p>
+                        Отдельно встречаются положительные впечатления
+                        о внимательном отношении к детям.
+                    </p>
+                    <div class="review-source">ТЕМЫ ОТЗЫВОВ · 2ГИС И ОТКРЫТЫЕ ИСТОЧНИКИ</div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <h3>Постоянные клиенты</h3>
+                    <p>
+                        Некоторые гости отмечают, что возвращаются
+                        к одним и тем же мастерам.
+                    </p>
+                    <div class="review-source">ТЕМЫ ОТЗЫВОВ · 2ГИС И ОТКРЫТЫЕ ИСТОЧНИКИ</div>
+                </div>
+            </div>
+
+            <div style="margin-top:35px">
+                <a class="btn" target="_blank" rel="noopener"
+                   href="https://2gis.kz/astana/search/Katana">
+                    Смотреть отзывы в 2ГИС
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ЗАПИСЬ -->
+<main class="page" id="booking">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">Appointment</div>
+            <h2 class="section-title">ОНЛАЙН <span class="red">ЗАПИСЬ</span></h2>
+
+            <p class="section-description">
+                Заполни форму — WhatsApp откроется с готовым сообщением.
+                Время нужно подтвердить у администратора.
+            </p>
+
+            <div class="booking-box">
+                <div>
+                    <h2 class="section-title" style="font-size:42px">
+                        ВЫБЕРИ СВОЁ <span class="red">ВРЕМЯ</span>
+                    </h2>
+                    <p class="section-description">
+                        KATANA BARBERSHOP<br>
+                        Астана, проспект Улы Дала, 35<br>
+                        Ежедневно: 11:00–21:00
+                    </p>
+                    <a class="btn btn-outline" href="tel:+77715791829">Позвонить</a>
+                </div>
+
+                <form class="booking-form" id="bookingForm">
+                    <div class="field">
+                        <label for="clientName">Ваше имя</label>
+                        <input id="clientName" type="text" placeholder="Введите имя" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="clientPhone">Номер телефона</label>
+                        <input id="clientPhone" type="tel" placeholder="+7..." required>
+                    </div>
+
+                    <div class="field">
+                        <label for="service">Услуга</label>
+                        <select id="service" required>
+                            <option value="">Выберите услугу</option>
+                            <option>Взрослая стрижка</option>
+                            <option>Студенческая стрижка</option>
+                            <option>Удлинённая стрижка</option>
+                            <option>Окантовка</option>
+                            <option>Стрижка с бородой</option>
+                            <option>Детская стрижка</option>
+                            <option>Комплекс отец и сын</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="master">Мастер</label>
+                        <select id="master" required>
+                            <option value="">Выберите мастера</option>
+                            <option>Бек</option>
+                            <option>Ернар</option>
+                            <option>Арсен</option>
+                            <option>Ильяс</option>
+                            <option>Любой свободный мастер</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="date">Желаемая дата</label>
+                        <input id="date" type="date" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="time">Желаемое время</label>
+                        <input id="time" type="time" min="11:00" max="21:00" required>
+                    </div>
+
+                    <button class="btn" type="submit">Отправить в WhatsApp</button>
+
+                    <p class="success" id="successMessage">
+                        Сейчас откроется WhatsApp с подготовленным сообщением.
+                        Администратор должен подтвердить время.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- КОНТАКТЫ -->
+<main class="page" id="contacts">
+    <section class="section-space">
+        <div class="container">
+            <div class="eyebrow">Find us</div>
+            <h2 class="section-title">НАШИ <span class="red">КОНТАКТЫ</span></h2>
+            <p class="section-description">
+                Будем рады видеть тебя в KATANA.
+            </p>
+
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <span>Адрес</span>
+                    <h3>Астана, Улы Дала, 35</h3>
+                    <p>Первый этаж ЖК Galamat Park.</p>
+                </div>
+
+                <div class="contact-item">
+                    <span>Телефон</span>
+                    <h3><a href="tel:+77715791829">+7 771 579 18 29</a></h3>
+                    <p>Позвони, чтобы уточнить запись и стоимость.</p>
+                </div>
+
+                <div class="contact-item">
+                    <span>График работы</span>
+                    <h3>Ежедневно</h3>
+                    <p>С 11:00 до 21:00.</p>
+                </div>
+
+                <div class="contact-item">
+                    <span>Мессенджер</span>
+                    <h3>WhatsApp</h3>
+                    <p>
+                        <a target="_blank" rel="noopener"
+                           href="https://wa.me/77715791829">
+                            Написать нам
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top:30px;display:flex;gap:12px;flex-wrap:wrap">
+                <a class="btn" target="_blank" rel="noopener"
+                   href="https://2gis.kz/astana/search/Katana">
+                    Открыть 2ГИС
+                </a>
+
+                <a class="btn btn-outline" target="_blank" rel="noopener"
+                   href="https://www.instagram.com/katana_barbershop_astana/">
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <strong>KATANA.</strong>
+    <span>BARBERSHOP · ASTANA</span>
+    <span>© 2026 KATANA</span>
+</footer>
+
+<script>
+const pages = document.querySelectorAll('.page');
+const navButtons = document.querySelectorAll('.nav-btn');
+const navigation = document.getElementById('navigation');
+
+function showPage(pageId) {
+    const target = document.getElementById(pageId);
+    if (!target) return;
+
+    pages.forEach(page => page.classList.remove('active'));
+    target.classList.add('active');
+
+    navButtons.forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.dataset.page === pageId
+        );
+    });
+
+    navigation.classList.remove('open');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'instant'
+    });
+}
+
+navButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        showPage(button.dataset.page);
+    });
+});
+
+document.querySelectorAll('[data-go]').forEach(button => {
+    button.addEventListener('click', () => {
+        showPage(button.dataset.go);
+    });
+});
+
+document.getElementById('menuToggle').addEventListener('click', () => {
+    navigation.classList.toggle('open');
+});
+
+const dateInput = document.getElementById('date');
+const today = new Date();
+
+dateInput.min = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split('T')[0];
+
+document.getElementById('bookingForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!this.reportValidity()) return;
+
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const service = document.getElementById('service').value;
+    const master = document.getElementById('master').value;
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    const message =
+        'Здравствуйте! Хочу записаться в KATANA.\n\n' +
+        'Имя: ' + name + '\n' +
+        'Телефон: ' + phone + '\n' +
+        'Услуга: ' + service + '\n' +
+        'Мастер: ' + master + '\n' +
+        'Дата: ' + date + '\n' +
+        'Время: ' + time;
+
+    document.getElementById('successMessage').style.display = 'block';
+
+    window.open(
+        'https://wa.me/77715791829?text=' + encodeURIComponent(message),
+        '_blank'
+    );
+});
+</script>
+
+</body>
+</html>
